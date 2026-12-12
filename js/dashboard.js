@@ -56,6 +56,12 @@ function zeigeKommtBald() {
   }, 2000); // nach 2 Sekunden wieder weg
 }
 
+// Offline-Helfer anmelden (siehe sw.js). Klappt nur über https oder
+// localhost – beim Öffnen per Doppelklick wird das still übersprungen.
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  navigator.serviceWorker.register("sw.js");
+}
+
 // Wenn man mit „Zurück“ aus einer App kommt, zeigt Safari manchmal die
 // alte, zwischengespeicherte Seite. Dann neu laden, damit Sterne und
 // Level aktuell sind.

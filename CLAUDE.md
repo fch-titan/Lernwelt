@@ -47,7 +47,10 @@ lern-dashboard/
 │   ├── fortschritt.js   ← Sterne + Level für alle Apps (localStorage)
 │   ├── vorlesen.js      ← Vorlese-Hilfe für alle Apps: vorlesen("Text"), wählt die beste deutsche Stimme
 │   └── dashboard.js     ← baut aus der App-Liste die Kacheln
+├── manifest.json        ← App-Einstellungen fürs iPad (Name, Symbol, ohne Browserleiste)
+├── sw.js                ← Offline-Helfer (Service Worker): „erst Internet, sonst Gedächtnis“
 ├── assets/              ← Bilder, Sounds, Schriften
+│   └── icons/           ← App-Symbol (⭐ auf Blau) in 180/192/512 px
 └── apps/
     ├── mathe-quiz/
     │   └── index.html
