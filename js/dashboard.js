@@ -1,0 +1,44 @@
+// =====================================================================
+//  DASHBOARD: baut aus der Liste APPS (in apps.js) die Kacheln
+// =====================================================================
+
+// Der Bereich in index.html, in den die Kacheln kommen
+const bereich = document.getElementById("kacheln");
+const hinweis = document.getElementById("hinweis");
+
+// Für jede App in der Liste eine Kachel bauen
+APPS.forEach(function (app) {
+  // Die Kachel ist ein Knopf (gut für Maus UND Touch)
+  const kachel = document.createElement("button");
+  kachel.className = "kachel";
+  kachel.style.background = app.farbe;
+
+  // Inhalt: großes Symbol + kurzes Wort
+  kachel.innerHTML =
+    '<span class="kachel-symbol">' + app.symbol + "</span>" +
+    '<span class="kachel-name">' + app.name + "</span>";
+
+  if (app.aktiv) {
+    // Fertige App: beim Tippen dorthin wechseln
+    kachel.addEventListener("click", function () {
+      window.location.href = app.pfad + "index.html";
+    });
+  } else {
+    // Noch nicht fertig: blass anzeigen und „Kommt bald!“ zeigen
+    kachel.classList.add("bald");
+    kachel.addEventListener("click", zeigeKommtBald);
+  }
+
+  bereich.appendChild(kachel);
+});
+
+// Zeigt die Sprechblase kurz an und blendet sie wieder aus
+let timer;
+function zeigeKommtBald() {
+  hinweis.textContent = "Kommt bald! 🌱";
+  hinweis.classList.add("sichtbar");
+  clearTimeout(timer);
+  timer = setTimeout(function () {
+    hinweis.classList.remove("sichtbar");
+  }, 2000); // nach 2 Sekunden wieder weg
+}

@@ -1,0 +1,148 @@
+/* =====================================================================
+   GEMEINSAMES DESIGN für Dashboard und alle Apps
+   ===================================================================== */
+
+/* Grundeinstellungen für die ganze Seite */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #fdf6ec;           /* warmes, ruhiges Creme */
+  color: #3a3a3a;
+  /* Klare, runde Schriften, die schon auf dem Gerät installiert sind
+     (keine Internet-Schriften nötig) */
+  font-family: "Avenir Next Rounded", "Arial Rounded MT Bold", "Nunito",
+               "Segoe UI", Verdana, sans-serif;
+  -webkit-tap-highlight-color: transparent; /* kein grauer Blitz beim Tippen */
+  -webkit-user-select: none;     /* iPad: kein Text-Markieren bei langem Drücken */
+  user-select: none;
+}
+
+/* iPad: Doppeltippen soll nicht ins Bild hineinzoomen */
+button, a {
+  touch-action: manipulation;
+}
+
+/* Begrüßung */
+.kopf {
+  text-align: center;
+  padding: 30px 20px 10px;
+}
+.kopf h1 {
+  font-size: 3rem;
+  margin: 0;
+}
+
+/* ---------- Kachel-Raster ---------- */
+.kacheln {
+  display: grid;
+  /* iPad hochkant: 2 Kacheln nebeneinander (schönes 2×2-Raster) */
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;                     /* viel Abstand zwischen den Kacheln */
+  max-width: 620px;
+  margin: 30px auto;
+  padding: 0 30px;
+}
+
+/* iPad quer (Bildschirm breiter als hoch): 4 Kacheln in einer Reihe */
+@media (orientation: landscape) {
+  .kacheln {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 1100px;
+    margin-top: 60px;
+  }
+}
+
+/* Eine einzelne Kachel */
+.kachel {
+  border: none;
+  border-radius: 30px;
+  aspect-ratio: 1 / 1;           /* immer quadratisch */
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font: inherit;
+  color: #3a3a3a;
+  cursor: pointer;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.12);  /* „Knopf“-Schatten */
+  transition: transform 0.1s;
+}
+
+/* Beim Drücken sinkt die Kachel ein kleines Stück ein */
+.kachel:active {
+  transform: translateY(6px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
+}
+
+.kachel-symbol {
+  font-size: 5rem;
+  line-height: 1;
+}
+
+.kachel-name {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+/* Noch nicht fertige Apps: etwas blasser, mit Schild „bald“ */
+.kachel.bald {
+  opacity: 0.55;
+  position: relative;
+}
+.kachel.bald::after {
+  content: "🔒";
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 2rem;
+}
+
+/* ---------- Sprechblase „Kommt bald!“ ---------- */
+.hinweis {
+  position: fixed;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%) scale(0);
+  background: white;
+  padding: 20px 40px;
+  border-radius: 30px;
+  font-size: 2rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s;
+}
+.hinweis.sichtbar {
+  transform: translateX(-50%) scale(1);
+}
+
+/* ---------- Zurück-Knopf (für alle Apps) ---------- */
+.zurueck {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  text-decoration: none;
+}
+.zurueck:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
+}
+
+/* Inhaltsbereich einer App (unter dem Zurück-Knopf) */
+.app-inhalt {
+  text-align: center;
+  padding: 130px 30px 30px;
+  font-size: 2rem;
+}
+.app-inhalt .gross {
+  font-size: 7rem;
+}

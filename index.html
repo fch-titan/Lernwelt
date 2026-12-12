@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <!-- Sorgt dafür, dass die Seite auf Tablets richtig groß angezeigt wird -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leonies Lernwelt</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Begrüßung oben -->
+  <header class="kopf">
+    <h1>Hallo Leonie! 👋</h1>
+  </header>
+
+  <!-- Hier setzt dashboard.js die Kacheln hinein -->
+  <main id="kacheln" class="kacheln"></main>
+
+  <!-- Kleine Sprechblase für „Kommt bald“ (erst unsichtbar) -->
+  <div id="hinweis" class="hinweis" aria-live="polite"></div>
+
+  <!-- Erst die App-Liste laden, dann das Skript, das die Kacheln baut -->
+  <script src="js/apps.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
