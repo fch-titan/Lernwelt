@@ -32,7 +32,8 @@ Das ist mein erstes Testprojekt mit Claude Code. Es soll mir auch helfen, das Pr
 - Läuft lokal im Browser (Datei öffnen oder einfacher lokaler Server)
 - Funktioniert offline; keine externen Abhängigkeiten (Schriften, Bilder usw. lokal ablegen)
 - Fortschritt (z. B. gesammelte Sterne) höchstens im `localStorage` des Browsers speichern
-- Später eventuell: Veröffentlichung, z. B. über GitHub Pages (noch offen)
+- **Online über GitHub Pages** (öffentlich): https://fch-titan.github.io/Lernwelt/ – Hochladen per GitHub Desktop („Push origin“)
+- Datenschutz für alles, was online geht: Vorname/Alter okay, aber **kein Rückschluss auf Familie oder Adresse** (kein Nachname, Ort, Schule, E-Mail)
 
 ## Geplante Ordnerstruktur
 ```
@@ -102,4 +103,3 @@ lern-dashboard/
 
 ## Offene Fragen
 - Töne (z. B. kurzer Jubel bei richtigen Antworten) zusätzlich zur Vorlesefunktion?
-- Später online stellen oder nur lokal nutzen?
