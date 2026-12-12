@@ -9,6 +9,8 @@
 //    pfad   – Ordner der App (mit index.html darin)
 //    aktiv  – true = App ist fertig und lässt sich öffnen
 //             false = Kachel zeigt „Kommt bald“
+//    id          – (nur für Apps mit Leveln) kurzer Name zum Speichern des Levels
+//    levelAnzahl – (nur für Apps mit Leveln) wie viele Level es gibt
 //
 //  Hinweis: Das ist eine .js-Datei statt apps.json, damit das
 //  Dashboard auch per Doppelklick auf index.html funktioniert
@@ -21,7 +23,9 @@ const APPS = [
     symbol: "🧮",
     farbe: "#7cc6fe",
     pfad: "apps/mathe-quiz/",
-    aktiv: true
+    aktiv: true,
+    id: "mathe-quiz",
+    levelAnzahl: 3
   },
   {
     name: "Buchstaben",

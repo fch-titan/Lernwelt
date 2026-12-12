@@ -32,6 +32,25 @@ button, a {
   margin: 0;
 }
 
+/* Sterne-Zähler oben rechts */
+.sterne-zaehler {
+  position: absolute;
+  top: 25px;
+  right: 30px;
+  background: white;
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-size: 2rem;
+  font-weight: bold;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08);
+}
+
+/* Level-Punkte auf der Kachel */
+.kachel-level {
+  font-size: 1.8rem;
+  letter-spacing: 4px;
+}
+
 /* ---------- Kachel-Raster ---------- */
 .kacheln {
   display: grid;

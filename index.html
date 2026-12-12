@@ -9,9 +9,10 @@
 </head>
 <body>
 
-  <!-- Begrüßung oben -->
+  <!-- Begrüßung oben, rechts daneben die gesammelten Sterne -->
   <header class="kopf">
-    <h1>Hallo Leonie! 👋</h1>
+    <h1 id="begruessung">Hallo! 👋</h1>
+    <div id="sterne-zaehler" class="sterne-zaehler">⭐ 0</div>
   </header>
 
   <!-- Hier setzt dashboard.js die Kacheln hinein -->
@@ -20,7 +21,10 @@
   <!-- Kleine Sprechblase für „Kommt bald“ (erst unsichtbar) -->
   <div id="hinweis" class="hinweis" aria-live="polite"></div>
 
-  <!-- Erst die App-Liste laden, dann das Skript, das die Kacheln baut -->
+  <!-- Erst Einstellungen, Fortschritt und App-Liste laden,
+       dann das Skript, das die Kacheln baut -->
+  <script src="js/einstellungen.js"></script>
+  <script src="js/fortschritt.js"></script>
   <script src="js/apps.js"></script>
   <script src="js/dashboard.js"></script>
 </body>

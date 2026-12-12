@@ -6,6 +6,12 @@
 const bereich = document.getElementById("kacheln");
 const hinweis = document.getElementById("hinweis");
 
+// Begrüßung mit Namen (aus einstellungen.js)
+document.getElementById("begruessung").textContent = "Hallo " + KIND_NAME + "! 👋";
+
+// Gesammelte Sterne anzeigen (aus fortschritt.js)
+document.getElementById("sterne-zaehler").textContent = "⭐ " + holeSterne();
+
 // Für jede App in der Liste eine Kachel bauen
 APPS.forEach(function (app) {
   // Die Kachel ist ein Knopf (gut für Maus UND Touch)
@@ -14,9 +20,16 @@ APPS.forEach(function (app) {
   kachel.style.background = app.farbe;
 
   // Inhalt: großes Symbol + kurzes Wort
-  kachel.innerHTML =
+  let inhalt =
     '<span class="kachel-symbol">' + app.symbol + "</span>" +
     '<span class="kachel-name">' + app.name + "</span>";
+
+  // Apps mit Leveln: Punkte zeigen, z. B. 🟢⚪⚪ = Level 1 von 3
+  if (app.aktiv && app.levelAnzahl) {
+    inhalt += '<span class="kachel-level">' +
+      levelPunkte(holeLevel(app.id), app.levelAnzahl) + "</span>";
+  }
+  kachel.innerHTML = inhalt;
 
   if (app.aktiv) {
     // Fertige App: beim Tippen dorthin wechseln
@@ -42,3 +55,10 @@ function zeigeKommtBald() {
     hinweis.classList.remove("sichtbar");
   }, 2000); // nach 2 Sekunden wieder weg
 }
+
+// Wenn man mit „Zurück“ aus einer App kommt, zeigt Safari manchmal die
+// alte, zwischengespeicherte Seite. Dann neu laden, damit Sterne und
+// Level aktuell sind.
+window.addEventListener("pageshow", function (ereignis) {
+  if (ereignis.persisted) window.location.reload();
+});

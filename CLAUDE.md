@@ -43,7 +43,9 @@ lern-dashboard/
 │   └── style.css        ← gemeinsames Design
 ├── js/
 │   ├── apps.js          ← Liste aller Apps (Name, Symbol, Farbe, Pfad, aktiv ja/nein)
-│   ├── vorlesen.js      ← Vorlese-Hilfe für alle Apps: vorlesen("Text")
+│   ├── einstellungen.js ← Name des Kindes (KIND_NAME) + zufallsLob()
+│   ├── fortschritt.js   ← Sterne + Level für alle Apps (localStorage)
+│   ├── vorlesen.js      ← Vorlese-Hilfe für alle Apps: vorlesen("Text"), wählt die beste deutsche Stimme
 │   └── dashboard.js     ← baut aus der App-Liste die Kacheln
 ├── assets/              ← Bilder, Sounds, Schriften
 └── apps/
@@ -68,7 +70,7 @@ lern-dashboard/
 1. ✅ **Schritt 1:** Dashboard mit 4 Kacheln („Kommt bald“) und Zurück-Funktion
 2. ✅ **Schritt 1.5:** Versionierung mit Git (Sicherheitsnetz)
 3. ✅ **Schritt 2:** Erste echte App: Mathe-Quiz (10 Aufgaben pro Runde, 3 Antwort-Knöpfe, Vorlesen, Lob + Konfetti; Level 1 = Plus/Minus bis 10, Level 2 = Plus bis 20, Level 3 = Plus/Minus bis 20)
-4. **Schritt 3:** Belohnungssystem (Sterne), das über alle Apps hinweg funktioniert
+4. ✅ **Schritt 3:** Sterne-Sammlung + Level-System (zentral in js/fortschritt.js; Sterne oben rechts im Dashboard, Level-Punkte auf der Kachel, Frage „Schwerer?“ am Rundenende)
 5. **Danach:** weitere Apps nach und nach
 
 ### Gewünschte Erweiterungen (von Florian bestätigt)

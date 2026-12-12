@@ -11,13 +11,16 @@ const LEVELS = {
   3: { name: "Plus und Minus bis 20", bis: 20, minus: true }
 };
 
-// Aktuelles Level (wird in Schritt 3 vom zentralen Level-System gesteuert)
-let level = 1;
+// Unter diesem Namen speichert das zentrale Level-System (fortschritt.js)
+// das Level dieser App. Muss zur „id“ in js/apps.js passen.
+const APP_ID = "mathe-quiz";
+const ANZAHL_LEVEL = Object.keys(LEVELS).length;
+
+// Aktuelles Level aus dem Speicher holen (beim ersten Mal: 1)
+// (Math.min sorgt dafür, dass es nie ein Level gibt, das gar nicht existiert)
+let level = Math.min(holeLevel(APP_ID), ANZAHL_LEVEL);
 
 const AUFGABEN_PRO_RUNDE = 10;
-
-// Lob-Sätze – es wird jedes Mal zufällig einer ausgesucht
-const LOB = ["Super!", "Toll gemacht!", "Prima!", "Richtig!", "Klasse!", "Spitze!"];
 
 // ---------- Merker für die laufende Runde ----------
 let nummer = 0;            // die wievielte Aufgabe gerade dran ist
@@ -35,12 +38,25 @@ const antwortenFeld   = document.getElementById("antworten");
 const rueckmeldung    = document.getElementById("rueckmeldung");
 const balken          = document.getElementById("balken");
 
-document.getElementById("level-anzeige").textContent =
-  "Level " + level + " · " + LEVELS[level].name;
+const levelFrage      = document.getElementById("level-frage");
+const nochmalKnopf    = document.getElementById("nochmal");
+
+zeigeLevelAnzeige();
 
 // ---------- Knöpfe verbinden ----------
 document.getElementById("los").addEventListener("click", starteRunde);
-document.getElementById("nochmal").addEventListener("click", starteRunde);
+nochmalKnopf.addEventListener("click", starteRunde);
+document.getElementById("schwerer").addEventListener("click", function () {
+  level = level + 1;
+  setzeLevel(APP_ID, level);
+  zeigeLevelAnzeige();
+  vorlesen("Super mutig, " + KIND_NAME + "! Jetzt wird es ein bisschen schwerer.");
+  frageBeantwortet();
+});
+document.getElementById("bleiben").addEventListener("click", function () {
+  vorlesen("Alles klar! Es bleibt so.");
+  frageBeantwortet();
+});
 document.getElementById("nochmal-hoeren").addEventListener("click", function () {
   vorlesen(aktuelleAufgabe.sprechen);
 });
@@ -80,7 +96,7 @@ function antwortGewaehlt(knopf, zahl) {
     wartet = true;
     knopf.classList.add("richtig");
     sterne.push(ersterVersuch ? "⭐" : "🌱");
-    const lob = zufallsElement(LOB);
+    const lob = zufallsLob(); // aus einstellungen.js, manchmal mit Namen
     rueckmeldung.textContent = lob + " 🎉";
     vorlesen(lob);
     konfetti();
@@ -106,9 +122,39 @@ function antwortGewaehlt(knopf, zahl) {
 function rundeFertig() {
   balken.style.width = "100%";
   document.getElementById("sterne").textContent = sterne.join(" ");
+
+  // Jede sofort richtige Aufgabe (⭐) bringt einen Stern für die Sammlung
+  const neueSterne = sterne.filter(function (s) { return s === "⭐"; }).length;
+  sterneDazu(neueSterne);
+  document.getElementById("sterne-gewonnen").textContent = "+" + neueSterne + " ⭐";
+
+  let ansage = "Super gemacht, " + KIND_NAME + "! Du hast " + neueSterne + " Sterne gesammelt!";
+
+  // Gibt es noch ein schwereres Level? Dann fragen – Leonie entscheidet selbst.
+  if (level < ANZAHL_LEVEL) {
+    levelFrage.classList.remove("versteckt");
+    nochmalKnopf.classList.add("versteckt");
+    ansage += " Möchtest du beim nächsten Mal schwerer spielen?";
+  } else {
+    levelFrage.classList.add("versteckt");
+    nochmalKnopf.classList.remove("versteckt");
+  }
+
   zeigeBildschirm(endeBildschirm);
-  vorlesen("Super gemacht! Du hast alle Aufgaben geschafft!");
+  vorlesen(ansage);
   konfetti();
+}
+
+// Nach der Antwort auf „Schwerer?“: Frage weg, „Nochmal“-Knopf her
+function frageBeantwortet() {
+  levelFrage.classList.add("versteckt");
+  nochmalKnopf.classList.remove("versteckt");
+}
+
+// Zeigt auf dem Startbildschirm das Level, z. B. „🟢🟢⚪ Plus bis 20“
+function zeigeLevelAnzeige() {
+  document.getElementById("level-anzeige").textContent =
+    levelPunkte(level, ANZAHL_LEVEL) + "  " + LEVELS[level].name;
 }
 
 // =====================================================================
