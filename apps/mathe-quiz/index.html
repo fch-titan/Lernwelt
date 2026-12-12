@@ -4,19 +4,50 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rechnen</title>
-  <!-- Gemeinsames Design: zwei Ordner nach oben -->
+  <!-- Gemeinsames Design (zwei Ordner nach oben) + eigenes Design dieser App -->
   <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="mathe-quiz.css">
 </head>
 <body>
 
-  <!-- Großer Zurück-Knopf zum Dashboard (diese Zeile kommt in jede App) -->
+  <!-- Großer Zurück-Knopf zum Dashboard (kommt in jede App) -->
   <a class="zurueck" href="../../index.html" aria-label="Zurück">🏠</a>
 
-  <!-- Platzhalter: Hier entsteht in Schritt 2 das echte Mathe-Quiz -->
-  <main class="app-inhalt">
-    <div class="gross">🚧</div>
-    <p>Hier wird bald gerechnet!</p>
-  </main>
+  <!-- ===== Bildschirm 1: Start ===== -->
+  <section id="start" class="bildschirm">
+    <div class="gross">🧮</div>
+    <div id="level-anzeige" class="level-anzeige"></div>
+    <button id="los" class="grosser-knopf">▶</button>
+  </section>
 
+  <!-- ===== Bildschirm 2: Aufgaben ===== -->
+  <section id="quiz" class="bildschirm versteckt">
+    <!-- Fortschrittsbalken: wie viele der 10 Aufgaben geschafft sind -->
+    <div class="fortschritt"><div id="balken" class="balken"></div></div>
+
+    <!-- Die Aufgabe, z. B. „3 + 4 = ?“ -->
+    <div id="aufgabe" class="aufgabe"></div>
+
+    <!-- Knopf zum nochmal Vorlesen -->
+    <button id="nochmal-hoeren" class="lautsprecher" aria-label="Vorlesen">🔊</button>
+
+    <!-- Hier kommen die 3 Antwort-Knöpfe hinein -->
+    <div id="antworten" class="antworten"></div>
+
+    <!-- Lob oder „Versuch es nochmal!“ -->
+    <div id="rueckmeldung" class="rueckmeldung"></div>
+  </section>
+
+  <!-- ===== Bildschirm 3: Geschafft! ===== -->
+  <section id="ende" class="bildschirm versteckt">
+    <div class="gross">🏆</div>
+    <p class="ende-text">Super gemacht!</p>
+    <div id="sterne" class="sterne"></div>
+    <button id="nochmal" class="grosser-knopf">🔁</button>
+  </section>
+
+  <!-- Skripte: erst die Vorlese-Hilfe, dann das Quiz selbst -->
+  <script src="../../js/vorlesen.js"></script>
+  <script src="mathe-quiz.js"></script>
 </body>
 </html>

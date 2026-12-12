@@ -8,6 +8,8 @@ Das ist mein erstes Testprojekt mit Claude Code. Es soll mir auch helfen, das Pr
 ## Zielgruppe
 - **Nutzerin:** Leonie, 6 Jahre, 1. Klasse (eingeschult September 2026)
 - Sie lernt gerade lesen, schreiben und rechnen, kann also **noch nicht sicher lesen**
+- Rechnen bis 10 klappt schon problemlos, auch darüber hinaus → Mathe startet bei „bis 10“
+- Lernt motiviert mit einer Lern-App auf dem iPad (kurze Runden, Vorlesen, Belohnungen) → ähnliche Prinzipien, aber eigenes Design
 - Bedienung meist auf dem **iPad** (Touch, Safari) → alles für Fingertipp optimieren, Querformat und Hochformat
 
 ## Ziele
@@ -41,6 +43,7 @@ lern-dashboard/
 │   └── style.css        ← gemeinsames Design
 ├── js/
 │   ├── apps.js          ← Liste aller Apps (Name, Symbol, Farbe, Pfad, aktiv ja/nein)
+│   ├── vorlesen.js      ← Vorlese-Hilfe für alle Apps: vorlesen("Text")
 │   └── dashboard.js     ← baut aus der App-Liste die Kacheln
 ├── assets/              ← Bilder, Sounds, Schriften
 └── apps/
@@ -64,7 +67,7 @@ lern-dashboard/
 ## Fahrplan
 1. ✅ **Schritt 1:** Dashboard mit 4 Kacheln („Kommt bald“) und Zurück-Funktion
 2. ✅ **Schritt 1.5:** Versionierung mit Git (Sicherheitsnetz)
-3. **Schritt 2:** Erste echte App: Mathe-Quiz
+3. ✅ **Schritt 2:** Erste echte App: Mathe-Quiz (10 Aufgaben pro Runde, 3 Antwort-Knöpfe, Vorlesen, Lob + Konfetti; Level 1 = Plus/Minus bis 10, Level 2 = Plus bis 20, Level 3 = Plus/Minus bis 20)
 4. **Schritt 3:** Belohnungssystem (Sterne), das über alle Apps hinweg funktioniert
 5. **Danach:** weitere Apps nach und nach
 
