@@ -63,7 +63,7 @@ lern-dashboard/
 
 ## Fahrplan
 1. ✅ **Schritt 1:** Dashboard mit 4 Kacheln („Kommt bald“) und Zurück-Funktion
-2. **Schritt 1.5:** Versionierung mit Git (Sicherheitsnetz)
+2. ✅ **Schritt 1.5:** Versionierung mit Git (Sicherheitsnetz)
 3. **Schritt 2:** Erste echte App: Mathe-Quiz
 4. **Schritt 3:** Belohnungssystem (Sterne), das über alle Apps hinweg funktioniert
 5. **Danach:** weitere Apps nach und nach
