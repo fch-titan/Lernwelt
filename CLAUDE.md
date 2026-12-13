@@ -41,7 +41,8 @@ lern-dashboard/
 ├── CLAUDE.md            ← dieser Steckbrief
 ├── index.html           ← Dashboard / Startseite
 ├── css/
-│   └── style.css        ← gemeinsames Design
+│   ├── style.css        ← gemeinsames Design (Dashboard, Zurück-Knopf)
+│   └── quiz.css         ← gemeinsames Quiz-Design aller Lern-Apps (Start/Aufgabe/Ende, Knöpfe, Konfetti)
 ├── js/
 │   ├── apps.js          ← Liste aller Apps (Name, Symbol, Farbe, Pfad, aktiv ja/nein)
 │   ├── einstellungen.js ← Name des Kindes (KIND_NAME) + zufallsLob()
@@ -53,7 +54,9 @@ lern-dashboard/
 ├── assets/              ← Bilder, Sounds, Schriften
 │   └── icons/           ← App-Symbol (⭐ auf Blau) in 180/192/512 px
 └── apps/
-    ├── mathe-quiz/
+    ├── mathe-quiz/      ← Rechnen (mathe-quiz.js, textaufgaben.js)
+    │   └── index.html
+    ├── lesen/           ← Lesen (lesen.js, woerter.js mit Silben + Bild)
     │   └── index.html
     └── ...              ← jede weitere App in einem eigenen Ordner
 ```
@@ -75,7 +78,9 @@ lern-dashboard/
 2. ✅ **Schritt 1.5:** Versionierung mit Git (Sicherheitsnetz)
 3. ✅ **Schritt 2:** Erste echte App: Mathe-Quiz (10 Aufgaben pro Runde, 3 Antwort-Knöpfe, Vorlesen, Lob + Konfetti; Level 1 = Plus/Minus bis 10, Level 2 = Plus bis 20, Level 3 = Plus/Minus bis 20)
 4. ✅ **Schritt 3:** Sterne-Sammlung + Level-System (zentral in js/fortschritt.js; Sterne oben rechts im Dashboard, Level-Punkte auf der Kachel, Frage „Schwerer?“ am Rundenende)
-5. **Danach:** weitere Apps nach und nach
+5. ✅ **Textaufgaben** im Mathe-Quiz (ca. 30 %, vorgelesen, Bild in Fünferreihen; Geschichten in textaufgaben.js)
+6. ✅ **Zweite App: Lesen** (Level 1 = Silbe hören → finden, Level 2 = kurze Wörter lesen → Bild, Level 3 = lange Wörter → Bild; Silbenfarben blau/rot; bei Fehlern Hilfe in Silben vorgelesen)
+7. **Danach:** weitere Apps nach und nach
 
 ### Gewünschte Erweiterungen (von Florian bestätigt)
 - 🔊 Vorlesefunktion für Aufgaben und Lob

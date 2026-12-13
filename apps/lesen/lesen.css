@@ -1,0 +1,38 @@
+/* =====================================================================
+   DESIGN NUR FÜR DIE LESEN-APP (das Gemeinsame steht in css/quiz.css)
+   ===================================================================== */
+
+/* Das Wort: groß, Silben abwechselnd blau und rot (Silbenmethode) */
+.wort {
+  font-size: 5.5rem;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  /* Lesbare, klare Schrift – „Andika“ ist eine Schrift fürs Lesenlernen,
+     falls sie installiert ist; sonst die normale runde Schrift */
+  font-family: "Andika", "Avenir Next Rounded", "Arial Rounded MT Bold", Verdana, sans-serif;
+}
+.silbe-blau { color: #2b6cd4; }
+.silbe-rot  { color: #d4462b; }
+
+/* Silben-Aufgabe: großes Ohr statt Wort */
+.ohr {
+  font-size: 6rem;
+  line-height: 1;
+}
+
+/* Antwort-Knöpfe mit Bild: Emoji schön groß */
+.antwort.bild-antwort {
+  font-size: 5rem;
+  background: white;
+}
+
+/* Antwort-Knöpfe mit Silbe */
+.antwort.silben-antwort {
+  font-size: 4rem;
+  font-family: "Andika", "Avenir Next Rounded", "Arial Rounded MT Bold", Verdana, sans-serif;
+}
+
+/* Richtig gelöst: auch Bild-Knöpfe werden grün */
+.antwort.bild-antwort.richtig {
+  background: #8fd694;
+}

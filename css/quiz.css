@@ -1,0 +1,210 @@
+/* =====================================================================
+   GEMEINSAMES QUIZ-DESIGN für alle Lern-Apps
+   (Start-, Aufgaben- und Ende-Bildschirm, Antwort-Knöpfe, Konfetti …)
+   ===================================================================== */
+
+/* Jeder „Bildschirm“ (Start, Quiz, Ende) füllt die Seite und ist mittig */
+.bildschirm {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 130px 30px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  text-align: center;
+}
+
+/* Unsichtbare Bildschirme */
+.versteckt {
+  display: none;
+}
+
+.gross {
+  font-size: 7rem;
+  line-height: 1;
+}
+
+.level-anzeige {
+  font-size: 2rem;
+}
+
+/* Großer runder Knopf (Start, Nochmal) */
+.grosser-knopf {
+  width: 160px;
+  height: 160px;
+  border: none;
+  border-radius: 50%;
+  background: #7cc6fe;
+  font-size: 5rem;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.15);
+}
+.grosser-knopf:active {
+  transform: translateY(6px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- Fortschrittsbalken ---------- */
+.fortschritt {
+  position: fixed;
+  top: 45px;
+  left: 130px;
+  right: 40px;
+  height: 30px;
+  background: #eee3d3;
+  border-radius: 15px;
+  overflow: hidden;
+}
+.balken {
+  height: 100%;
+  width: 0%;
+  background: #8fd694;
+  border-radius: 15px;
+  transition: width 0.4s;
+}
+
+/* ---------- Aufgabe ---------- */
+.aufgabe {
+  font-size: 6rem;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  margin-top: 20px;
+}
+
+.lautsprecher {
+  width: 90px;
+  height: 90px;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  font-size: 2.8rem;
+  cursor: pointer;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- Antwort-Knöpfe ---------- */
+.antworten {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.antwort {
+  width: 150px;
+  height: 150px;
+  border: none;
+  border-radius: 30px;
+  background: #ffd966;
+  font: inherit;
+  font-size: 4.5rem;
+  font-weight: bold;
+  color: #3a3a3a;
+  cursor: pointer;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.15);
+}
+.antwort:active {
+  transform: translateY(6px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+}
+
+/* Richtige Antwort: grün */
+.antwort.richtig {
+  background: #8fd694;
+}
+
+/* Falsche Antwort: wackelt kurz und wird blass (keine rote „Strafe“) */
+.antwort.falsch {
+  opacity: 0.35;
+  animation: wackeln 0.4s;
+}
+@keyframes wackeln {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-10px); }
+  75%      { transform: translateX(10px); }
+}
+
+/* ---------- Rückmeldung ---------- */
+.rueckmeldung {
+  font-size: 2.5rem;
+  min-height: 3rem;  /* hält den Platz frei, damit nichts springt */
+}
+
+/* ---------- Ende ---------- */
+.ende-text {
+  font-size: 3rem;
+  font-weight: bold;
+  margin: 0;
+}
+.sterne {
+  font-size: 3rem;
+  max-width: 600px;
+}
+
+.sterne-gewonnen {
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+/* ---------- Frage „Schwerer?“ ---------- */
+.level-frage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.level-frage.versteckt {
+  display: none;
+}
+.frage-text {
+  font-size: 2.2rem;
+  margin: 0;
+}
+.frage-knoepfe {
+  display: flex;
+  gap: 30px;
+}
+.wahl-knopf {
+  width: 190px;
+  height: 170px;
+  border: none;
+  border-radius: 30px;
+  background: #ffd966;
+  font: inherit;
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #3a3a3a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.15);
+}
+.wahl-knopf span {
+  font-size: 4rem;
+  line-height: 1;
+}
+.wahl-knopf.ja {
+  background: #8fd694;
+}
+.wahl-knopf:active {
+  transform: translateY(6px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- Konfetti ---------- */
+.konfetti {
+  position: fixed;
+  top: -50px;
+  font-size: 2.5rem;
+  pointer-events: none;   /* man kann „durch“ das Konfetti tippen */
+  animation: fallen 1.5s ease-in forwards;
+}
+@keyframes fallen {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}

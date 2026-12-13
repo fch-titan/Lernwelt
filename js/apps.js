@@ -28,6 +28,15 @@ const APPS = [
     levelAnzahl: 3
   },
   {
+    name: "Lesen",
+    symbol: "📖",
+    farbe: "#ffd966",
+    pfad: "apps/lesen/",
+    aktiv: true,
+    id: "lesen",
+    levelAnzahl: 3
+  },
+  {
     name: "Buchstaben",
     symbol: "🔤",
     farbe: "#ffb4a2",
@@ -39,13 +48,6 @@ const APPS = [
     symbol: "🔢",
     farbe: "#b5e48c",
     pfad: "apps/zahlen/",
-    aktiv: false
-  },
-  {
-    name: "Lesen",
-    symbol: "📖",
-    farbe: "#ffd966",
-    pfad: "apps/woerter-lesen/",
     aktiv: false
   }
 ];
