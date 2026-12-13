@@ -43,6 +43,8 @@ button, a {
   font-size: 2rem;
   font-weight: bold;
   box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08);
+  touch-action: none;             /* langes Drücken (Eltern-Zugang) nicht stören */
+  -webkit-touch-callout: none;    /* iPad: kein Menü bei langem Drücken */
 }
 
 /* Level-Punkte auf der Kachel */
@@ -164,4 +166,99 @@ button, a {
 }
 .app-inhalt .gross {
   font-size: 7rem;
+}
+
+/* =====================================================================
+   ELTERN-BEREICH (für Erwachsene: normale Größen sind hier okay)
+   ===================================================================== */
+.versteckt {
+  display: none !important;
+}
+
+.eltern-seite {
+  -webkit-user-select: auto;  /* hier darf man Text markieren */
+  user-select: auto;
+}
+
+.eltern-sperre,
+.eltern-inhalt {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 130px 30px 40px;
+  text-align: center;
+}
+.eltern-inhalt {
+  text-align: left;
+}
+.eltern-seite h1 {
+  font-size: 2rem;
+  text-align: center;
+}
+
+.sperre-frage {
+  font-size: 3rem;
+  font-weight: bold;
+  margin: 10px 0 20px;
+}
+#sperre-eingabe {
+  font: inherit;
+  font-size: 2rem;
+  width: 140px;
+  padding: 10px;
+  border: 2px solid #ccc;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.eltern-karte {
+  background: white;
+  border-radius: 20px;
+  padding: 16px 24px;
+  margin: 20px 0;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.06);
+}
+.eltern-karte h2 {
+  font-size: 1.4rem;
+  margin: 4px 0 12px;
+}
+
+.level-zeile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 1.2rem;
+}
+
+.eltern-knopf {
+  font: inherit;
+  font-size: 1.1rem;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 14px;
+  background: #7cc6fe;
+  color: #1d3b57;
+  cursor: pointer;
+}
+.eltern-knopf.rund {
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  font-size: 1.8rem;
+  border-radius: 50%;
+}
+.eltern-knopf:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.eltern-knopf.leise {
+  background: #eee3d3;
+}
+.eltern-knopf.warnung {
+  background: #f4b9a8;
+  color: #5a1d0c;
+}
+
+.eltern-hinweis {
+  color: #777;
+  font-size: 0.95rem;
 }

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eltern-Bereich</title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#fdf6ec">
+</head>
+<body class="eltern-seite">
+
+  <!-- Zurück zum Dashboard -->
+  <a class="zurueck" href="index.html" aria-label="Zurück">🏠</a>
+
+  <!-- ===== Sperre: kleine Rechenaufgabe für Erwachsene ===== -->
+  <section id="sperre" class="eltern-sperre">
+    <h1>🔐 Eltern-Bereich</h1>
+    <p>Bitte lösen:</p>
+    <p id="sperre-frage" class="sperre-frage"></p>
+    <form id="sperre-form">
+      <input id="sperre-eingabe" type="number" inputmode="numeric" autocomplete="off" aria-label="Ergebnis">
+      <button type="submit" class="eltern-knopf">OK</button>
+    </form>
+    <p id="sperre-hinweis" class="eltern-hinweis"></p>
+  </section>
+
+  <!-- ===== Inhalt (erst nach der Sperre sichtbar) ===== -->
+  <main id="eltern-inhalt" class="eltern-inhalt versteckt">
+    <h1>🔐 Eltern-Bereich</h1>
+
+    <!-- Sterne gesamt -->
+    <section class="eltern-karte">
+      <h2>⭐ Sterne gesamt: <span id="sterne-gesamt">0</span></h2>
+      <button id="sterne-null" class="eltern-knopf leise">Sterne auf 0 setzen</button>
+    </section>
+
+    <!-- Pro App: Level und Statistik (wird von eltern.js gefüllt) -->
+    <div id="app-liste"></div>
+
+    <!-- Alles zurücksetzen -->
+    <section class="eltern-karte">
+      <h2>🧹 Neu anfangen</h2>
+      <p>Löscht Sterne, Level und Statistik auf diesem Gerät.</p>
+      <button id="alles-loeschen" class="eltern-knopf warnung">Alles zurücksetzen</button>
+    </section>
+
+    <p class="eltern-hinweis">
+      Alle Daten liegen nur auf diesem Gerät (im Browser-Speicher) –
+      nichts wird ins Internet übertragen.
+    </p>
+  </main>
+
+  <script src="js/einstellungen.js"></script>
+  <script src="js/fortschritt.js"></script>
+  <script src="js/apps.js"></script>
+  <script src="js/eltern.js"></script>
+</body>
+</html>

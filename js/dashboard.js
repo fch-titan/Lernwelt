@@ -10,7 +10,28 @@ const hinweis = document.getElementById("hinweis");
 document.getElementById("begruessung").textContent = "Hallo " + KIND_NAME + "! 👋";
 
 // Gesammelte Sterne anzeigen (aus fortschritt.js)
-document.getElementById("sterne-zaehler").textContent = "⭐ " + holeSterne();
+const sterneZaehler = document.getElementById("sterne-zaehler");
+sterneZaehler.textContent = "⭐ " + holeSterne();
+
+// ---------- Versteckter Zugang zum Eltern-Bereich ----------
+// 2 Sekunden auf den Sterne-Zähler drücken → eltern.html
+// (Ein kurzes Tippen macht nichts, so kommt Leonie nicht aus Versehen hin.)
+let druckTimer = null;
+function druckStart(ereignis) {
+  ereignis.preventDefault();
+  druckTimer = setTimeout(function () {
+    window.location.href = "eltern.html";
+  }, 2000);
+}
+function druckEnde() {
+  clearTimeout(druckTimer);
+}
+sterneZaehler.addEventListener("pointerdown", druckStart);
+sterneZaehler.addEventListener("pointerup", druckEnde);
+sterneZaehler.addEventListener("pointerleave", druckEnde);
+sterneZaehler.addEventListener("pointercancel", druckEnde);
+// Auf dem iPad kein Kontextmenü bei langem Drücken
+sterneZaehler.addEventListener("contextmenu", function (e) { e.preventDefault(); });
 
 // Für jede App in der Liste eine Kachel bauen
 APPS.forEach(function (app) {

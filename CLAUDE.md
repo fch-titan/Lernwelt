@@ -40,14 +40,18 @@ Das ist mein erstes Testprojekt mit Claude Code. Es soll mir auch helfen, das Pr
 ```
 lern-dashboard/
 ├── CLAUDE.md            ← dieser Steckbrief
-├── index.html           ← Dashboard / Startseite
+├── index.html           ← Dashboard / Startseite (2 Sek. auf ⭐-Zähler drücken → Eltern-Bereich)
+├── eltern.html          ← Eltern-Bereich (Sperre: Einmaleins-Aufgabe; Level ändern, Statistik, zurücksetzen)
 ├── css/
 │   ├── style.css        ← gemeinsames Design (Dashboard, Zurück-Knopf)
 │   └── quiz.css         ← gemeinsames Quiz-Design aller Lern-Apps (Start/Aufgabe/Ende, Knöpfe, Konfetti)
 ├── js/
 │   ├── apps.js          ← Liste aller Apps (Name, Symbol, Farbe, Pfad, aktiv ja/nein)
 │   ├── einstellungen.js ← Name des Kindes (KIND_NAME) + zufallsLob()
-│   ├── fortschritt.js   ← Sterne + Level für alle Apps (localStorage)
+│   ├── helfer.js        ← zufallsZahl, zufallsElement, mischen, konfetti
+│   ├── quiz-runde.js    ← gemeinsamer Ablauf aller Lern-Apps: starteQuizApp({...})
+│   ├── eltern.js        ← Logik des Eltern-Bereichs
+│   ├── fortschritt.js   ← Sterne, Level + Statistik für alle Apps (localStorage)
 │   ├── vorlesen.js      ← Vorlese-Hilfe für alle Apps: vorlesen("Text"), wählt die beste deutsche Stimme
 │   └── dashboard.js     ← baut aus der App-Liste die Kacheln
 ├── manifest.json        ← App-Einstellungen fürs iPad (Name, Symbol, ohne Browserleiste)
@@ -63,9 +67,10 @@ lern-dashboard/
 ```
 
 ### So kommt eine neue App ins Dashboard
-1. Neuen Ordner unter `apps/` anlegen, mit eigener `index.html`
-2. Eintrag in `js/apps.js` ergänzen (bewusst .js statt .json, damit es auch per Doppelklick ohne Server läuft)
-3. Fertig: Die Kachel erscheint automatisch auf der Startseite
+1. Neuen Ordner unter `apps/` anlegen; `apps/lesen/index.html` als Vorlage kopieren (Titel, Symbol, Skripte anpassen)
+2. Eine JS-Datei schreiben, die `starteQuizApp({ id, levels, erzeugeAufgabe, zeigeAufgabe })` aufruft – nur WAS gefragt wird; der Ablauf (10 Aufgaben, Lob, Sterne, Level-Frage) kommt aus `js/quiz-runde.js`
+3. Eintrag in `js/apps.js` ergänzen, mit `id` und `levelAnzahl` (bewusst .js statt .json, damit es auch per Doppelklick ohne Server läuft)
+4. Fertig: Kachel, Level-Punkte und Eltern-Bereich berücksichtigen die App automatisch
 
 ## Ideen für Apps (Reihenfolge offen)
 - **Mathe-Quiz:** Plus/Minus im Zahlenraum bis 10 bzw. 20, in 10er-Blöcken, mit Belohnung bei vielen richtigen Antworten
@@ -81,7 +86,10 @@ lern-dashboard/
 4. ✅ **Schritt 3:** Sterne-Sammlung + Level-System (zentral in js/fortschritt.js; Sterne oben rechts im Dashboard, Level-Punkte auf der Kachel, Frage „Schwerer?“ am Rundenende)
 5. ✅ **Textaufgaben** im Mathe-Quiz (ca. 30 %, vorgelesen, Bild in Fünferreihen; Geschichten in textaufgaben.js)
 6. ✅ **Zweite App: Lesen** (Level 1 = Silbe hören → finden, Level 2 = kurze Wörter lesen → Bild, Level 3 = lange Wörter → Bild; Silbenfarben blau/rot; bei Fehlern Hilfe in Silben vorgelesen)
-7. **Danach:** weitere Apps nach und nach
+7. ✅ **Aufräumen:** gemeinsamer Ablauf `js/quiz-runde.js` + `js/helfer.js`; Apps beschreiben nur noch ihre Aufgaben
+8. ✅ **Lesen Level 4: Rätsel-Sätze** („Es ist gelb und krumm.“ → 🍌; falsche Bilder passen nur zur Hälfte des Satzes)
+9. ✅ **Eltern-Bereich** (versteckt, Einmaleins-Sperre; Level ±, Statistik pro App, Sterne/alles zurücksetzen)
+10. **Danach:** weitere Apps nach und nach
 
 ### Gewünschte Erweiterungen (von Florian bestätigt)
 - 🔊 Vorlesefunktion für Aufgaben und Lob
