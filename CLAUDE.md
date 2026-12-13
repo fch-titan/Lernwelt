@@ -8,6 +8,7 @@ Das ist mein erstes Testprojekt mit Claude Code. Es soll mir auch helfen, das Pr
 ## Zielgruppe
 - **Nutzerin:** Leonie, 6 Jahre, 1. Klasse (eingeschult September 2026)
 - Sie lernt gerade lesen, schreiben und rechnen, kann also **noch nicht sicher lesen**
+- Kennt bereits **alle Buchstaben** → Lesen-App muss keine Buchstaben aussparen
 - Rechnen bis 10 klappt schon problemlos, auch darüber hinaus → Mathe startet bei „bis 10“
 - Lernt motiviert mit einer Lern-App auf dem iPad (kurze Runden, Vorlesen, Belohnungen) → ähnliche Prinzipien, aber eigenes Design
 - Bedienung meist auf dem **iPad** (Touch, Safari) → alles für Fingertipp optimieren, Querformat und Hochformat
