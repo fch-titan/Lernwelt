@@ -81,8 +81,13 @@ function naechsteAufgabe() {
   // Fortschrittsbalken: z. B. Aufgabe 3 von 10 → 20 % geschafft
   balken.style.width = ((nummer - 1) / AUFGABEN_PRO_RUNDE * 100) + "%";
 
-  aktuelleAufgabe = erzeugeAufgabe(LEVELS[level]);
-  aufgabeFeld.textContent = aktuelleAufgabe.text;
+  // Manchmal eine Textaufgabe (siehe textaufgaben.js), sonst eine normale Rechnung
+  if (Math.random() < ANTEIL_TEXTAUFGABEN) {
+    aktuelleAufgabe = erzeugeTextaufgabe(LEVELS[level]);
+  } else {
+    aktuelleAufgabe = erzeugeAufgabe(LEVELS[level]);
+  }
+  zeigeAufgabe(aktuelleAufgabe);
   zeigeAntwortKnoepfe(aktuelleAufgabe.ergebnis, LEVELS[level].bis);
   vorlesen(aktuelleAufgabe.sprechen);
 }
@@ -176,6 +181,43 @@ function erzeugeAufgabe(einstellung) {
     const b = zufallsZahl(1, max - a); // z. B. 5  (Summe bleibt ≤ max)
     return { text: a + " + " + b + " = ?", sprechen: "Wie viel ist " + a + " plus " + b + "?", ergebnis: a + b };
   }
+}
+
+// Zeigt die Aufgabe an: entweder „3 + 4 = ?“ oder Geschichte + Bild
+function zeigeAufgabe(aufgabe) {
+  aufgabeFeld.innerHTML = "";
+  if (aufgabe.geschichte) {
+    aufgabeFeld.classList.add("text-aufgabe");
+    const text = document.createElement("p");
+    text.className = "geschichte";
+    text.textContent = aufgabe.geschichte;
+    // Bild: zwei Gruppen in Fünferreihen, dazwischen + oder −
+    const bild = document.createElement("div");
+    bild.className = "geschichte-bild";
+    bild.appendChild(emojiGruppe(aufgabe.bild.emoji, aufgabe.bild.a));
+    const zeichen = document.createElement("span");
+    zeichen.className = "bild-zeichen";
+    zeichen.textContent = aufgabe.bild.zeichen;
+    bild.appendChild(zeichen);
+    bild.appendChild(emojiGruppe(aufgabe.bild.emoji, aufgabe.bild.b));
+    aufgabeFeld.appendChild(text);
+    aufgabeFeld.appendChild(bild);
+  } else {
+    aufgabeFeld.classList.remove("text-aufgabe");
+    aufgabeFeld.textContent = aufgabe.text;
+  }
+}
+
+// Baut eine Gruppe aus gleichen Emojis, immer 5 pro Reihe (leichter zu zählen)
+function emojiGruppe(emoji, anzahl) {
+  const gruppe = document.createElement("div");
+  gruppe.className = "emoji-gruppe";
+  for (let i = 0; i < anzahl; i++) {
+    const teil = document.createElement("span");
+    teil.textContent = emoji;
+    gruppe.appendChild(teil);
+  }
+  return gruppe;
 }
 
 // Erzeugt 3 Knöpfe: die richtige Zahl und 2 ähnliche falsche Zahlen
