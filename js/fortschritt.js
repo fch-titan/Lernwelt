@@ -9,6 +9,12 @@
 //    sterneDazu(5)                 → 5 Sterne gutschreiben
 //    holeLevel("mathe-quiz")       → aktuelles Level dieser App (Start: 1)
 //    setzeLevel("mathe-quiz", 2)   → Level ändern
+//    rundeGespielt("lesen", 8)     → Runde fertig: Sterne + Statistik merken
+//
+//  Für den Eltern-Bereich:
+//    holeStatistik("lesen")        → { runden, sterne, zuletzt }
+//    setzeSterne(0)                → Sterne-Zahl direkt setzen
+//    allesZuruecksetzen()          → kompletten Fortschritt löschen
 // =====================================================================
 
 // Unter diesem Namen liegt alles im Speicher
@@ -22,7 +28,7 @@ function ladeFortschritt() {
   } catch (fehler) {
     // Falls der Speicher nicht lesbar ist: einfach neu anfangen
   }
-  return { sterne: 0, level: {} };
+  return { sterne: 0, level: {}, statistik: {} };
 }
 
 // Schreibt den Stand zurück in den Speicher
@@ -64,4 +70,38 @@ function levelPunkte(level, anzahlLevel) {
     text += (i <= level) ? "🟢" : "⚪";
   }
   return text;
+}
+
+// ---------- Statistik (für den Eltern-Bereich) ----------
+// Wird am Ende jeder Runde aufgerufen: Sterne gutschreiben und merken,
+// wie oft und wann zuletzt gespielt wurde.
+function rundeGespielt(appId, neueSterne) {
+  const stand = ladeFortschritt();
+  stand.sterne = stand.sterne + neueSterne;
+  if (!stand.statistik) stand.statistik = {};
+  const s = stand.statistik[appId] || { runden: 0, sterne: 0, zuletzt: null };
+  s.runden = s.runden + 1;
+  s.sterne = s.sterne + neueSterne;
+  s.zuletzt = new Date().toISOString();
+  stand.statistik[appId] = s;
+  speichereFortschritt(stand);
+}
+
+function holeStatistik(appId) {
+  const stand = ladeFortschritt();
+  return (stand.statistik && stand.statistik[appId]) || { runden: 0, sterne: 0, zuletzt: null };
+}
+
+function setzeSterne(anzahl) {
+  const stand = ladeFortschritt();
+  stand.sterne = Math.max(0, anzahl);
+  speichereFortschritt(stand);
+}
+
+function allesZuruecksetzen() {
+  try {
+    localStorage.removeItem(SPEICHER_NAME);
+  } catch (fehler) {
+    // nichts zu tun
+  }
 }

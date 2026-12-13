@@ -103,10 +103,10 @@ function erzeugeTextaufgabe(einstellung) {
   }
 
   return {
-    geschichte: geschichte.text, // wird angezeigt UND vorgelesen
+    geschichte: geschichte.text, // wird angezeigt …
+    anweisung: geschichte.text,  // … UND vorgelesen
     // Für das Bild: z. B. 3 🍎 + 2 🍎 (mathe-quiz.js zeichnet daraus Fünferreihen)
     bild: { emoji: geschichte.ding.bild, a: a, zeichen: zeichen, b: b },
-    sprechen: geschichte.text,
-    ergebnis: ergebnis
+    antworten: zahlAntworten(ergebnis, max)
   };
 }

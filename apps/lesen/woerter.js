@@ -82,3 +82,28 @@ const LANGE_WOERTER = [
   { silben: ["Schild", "krö", "te"], bild: "🐢" },
   { silben: ["Erd", "bee", "re"],   bild: "🍓" }
 ];
+
+// ---------- Level 4: Rätsel-Sätze ----------
+// Ein kurzer Satz beschreibt ein Bild. Die zwei falschen Bilder passen
+// jeweils nur zu EINEM Teil des Satzes – man muss also alles lesen!
+// Beispiel: „Es ist gelb und krumm.“ → 🍌  (🍋 ist auch gelb, 🥒 auch krumm)
+const RAETSEL = [
+  { satz: "Es ist gelb und krumm.",               richtig: "🍌", falsch: ["🍋", "🥒"] },
+  { satz: "Es ist rot und rund.",                 richtig: "🍅", falsch: ["🌶️", "🍊"] },
+  { satz: "Es hat lange Ohren und hoppelt.",      richtig: "🐰", falsch: ["🐸", "🐴"] },
+  { satz: "Es hat Federn und kann fliegen.",      richtig: "🐦", falsch: ["🐧", "✈️"] },
+  { satz: "Es ist kalt und süß.",                 richtig: "🍦", falsch: ["⛄", "🍰"] },
+  { satz: "Es hat vier Räder und ist rot.",       richtig: "🚗", falsch: ["🚕", "🍎"] },
+  { satz: "Es scheint am Tag und ist warm.",      richtig: "☀️", falsch: ["🌙", "🔥"] },
+  { satz: "Es lebt im Wasser und hat Flossen.",   richtig: "🐟", falsch: ["🦆", "🐄"] },
+  { satz: "Es ist grün und hüpft.",               richtig: "🐸", falsch: ["🐰", "🥒"] },
+  { satz: "Darin kann man schlafen.",             richtig: "🛏️", falsch: ["🪑", "🚪"] },
+  { satz: "Es miaut und hat Schnurrhaare.",       richtig: "🐱", falsch: ["🐶", "🐭"] },
+  { satz: "Es bellt und wedelt mit dem Schwanz.", richtig: "🐶", falsch: ["🐱", "🐟"] },
+  { satz: "Man trinkt es und es ist weiß.",       richtig: "🥛", falsch: ["🧃", "☁️"] },
+  { satz: "Es ist groß und grau und hat einen Rüssel.", richtig: "🐘", falsch: ["🐭", "🦏"] },
+  { satz: "Es leuchtet nachts am Himmel.",        richtig: "🌙", falsch: ["☀️", "💡"] },
+  { satz: "Es hat Stacheln und lebt im Wald.",    richtig: "🦔", falsch: ["🌵", "🦊"] },
+  { satz: "Es ist rund und man spielt damit.",    richtig: "⚽", falsch: ["🍊", "🧸"] },
+  { satz: "Es ist weiß und fällt im Winter.",     richtig: "❄️", falsch: ["🌧️", "☁️"] }
+];

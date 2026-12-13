@@ -34,7 +34,7 @@ const APPS = [
     pfad: "apps/lesen/",
     aktiv: true,
     id: "lesen",
-    levelAnzahl: 3
+    levelAnzahl: 4
   },
   {
     name: "Buchstaben",
